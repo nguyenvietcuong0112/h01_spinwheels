@@ -1,0 +1,131 @@
+[
+  {
+    "title": "Food for halloween?",
+    "items": [
+      "Pizza",
+      "Hamburger",
+      "French fries",
+      "Fried chicken",
+      "Spaghetti",
+      "Soup",
+      "Tacos",
+      "Beefsteak"
+    ],
+    "wheelColors": [
+      "0XFFB207A6",
+      "0XFFF8CB02",
+      "0XFFB207A6",
+      "0XFFF8CB02",
+      "0XFFB207A6",
+      "0XFFF8CB02",
+      "0XFFB207A6",
+      "0XFFF8CB02"
+    ],
+    "icon": "assets/images/bg_circle1.png",
+    "image": "assets/images/home_template1.png",
+    "imageItem": "assets/images/bg_spin1.png",
+    "imageBackground": "assets/images/bg_circle_spin1.png"
+  },
+  {
+    "title": "Yes or No",
+    "items": [
+      "Yes",
+      "No",
+      "Yes",
+      "No",
+      "Yes",
+      "No",
+      "Yes",
+      "No",
+      "Yes",
+      "No",
+      "Yes",
+      "No"
+    ],
+    "wheelColors": [
+      "0XFFF52E2E",
+      "0XFFFFFFF5",
+      "0XFFF52E2E",
+      "0XFFFFFFF5",
+      "0XFFF52E2E",
+      "0XFFFFFFF5",
+      "0XFFF52E2E",
+      "0XFFFFFFF5",
+      "0XFFF52E2E",
+      "0XFFFFFFF5",
+      "0XFFF52E2E",
+      "0XFFFFFFF5"
+    ],
+    "icon": "assets/images/bg_circle2.png",
+    "image": "assets/images/home_template2.png",
+    "imageItem": "assets/images/bg_spin3.png",
+    "imageBackground": "assets/images/bg_circle_spin2.png"
+
+  },
+  {
+    "title": "Holiday activity",
+    "items": [
+      "Sleep",
+      "Came home",
+      "Coffee day",
+      "Hang out",
+      "Party",
+      "Cooking",
+      "Traveling",
+      "Hiking",
+      "Running",
+      "Camping"
+    ],
+    "wheelColors": [
+      "0XFF0A80D8",
+      "0XFFFF4295",
+      "0XFF2FC6FF",
+      "0XFFFFD320",
+      "0XFF244684",
+      "0XFFFF4295",
+      "0XFF2FC6FF",
+      "0XFFFFD320",
+      "0XFF2FC6FF",
+      "0XFFFFD320"
+    ],
+    "icon": "assets/images/bg_circle5.png",
+    "image": "assets/images/home_template3.png",
+    "imageItem": "assets/images/bg_spin5.png",
+    "imageBackground": "assets/images/bg_circle_spin5.png"
+  },
+  {
+    "title": "Name",
+    "items": [
+      "Nemo",
+      "Chloe",
+      "Noah",
+      "Mia",
+      "Anatasia",
+      "Lucas",
+      "Ava",
+      "Oliver",
+      "Ethan",
+      "Sofia",
+      "Liam",
+      "Emily"
+    ],
+    "wheelColors": [
+      "0XFF93D5FF",
+      "0XFFF0E579",
+      "0XFFF52E2E",
+      "0XFF813B9D",
+      "0XFF0A80D8",
+      "0XFF69D177",
+      "0XFF93D5FF",
+      "0XFFF0E579",
+      "0XFFF52E2E",
+      "0XFF813B9D",
+      "0XFF0A80D8",
+      "0XFF69D177"
+    ],
+    "icon": "assets/images/bg_circle8.png",
+    "image": "assets/images/home_template4.png",
+    "imageItem": "assets/images/bg_spin8.png",
+    "imageBackground": "assets/images/bg_circle_spin8.png"
+  }
+]

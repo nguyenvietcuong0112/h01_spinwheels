@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "222530794118",
+    "project_id": "h01-spin-wheels",
+    "storage_bucket": "h01-spin-wheels.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222530794118:android:ea553a02c59fbeb876d707",
+        "android_client_info": {
+          "package_name": "com.spin.roulette.decisionwheel.spinroulette.decisionroulette"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5JEsTNUoQhMZvVYjoSC2UBng5ej3Oi0M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222530794118:android:e9ed532c495a27d176d707",
+        "android_client_info": {
+          "package_name": "com.spinwheels.fortunewheel.lucky"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5JEsTNUoQhMZvVYjoSC2UBng5ej3Oi0M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
