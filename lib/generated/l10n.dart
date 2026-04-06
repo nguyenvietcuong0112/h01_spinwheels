@@ -26,13 +26,13 @@ class BS {
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<BS> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false)
+    final String name = (locale.countryCode?.isEmpty ?? false)
         ? locale.languageCode
         : locale.toString();
-    final localeName = Intl.canonicalizedLocale(name);
+    final String localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
-      final instance = BS();
+      final BS instance = BS();
       BS._current = instance;
 
       return instance;
@@ -40,7 +40,7 @@ class BS {
   }
 
   static BS of(BuildContext context) {
-    final instance = BS.maybeOf(context);
+    final BS? instance = BS.maybeOf(context);
     assert(instance != null,
         'No instance of BS present in the widget tree. Did you add BS.delegate in localizationsDelegates?');
     return instance!;
@@ -56,7 +56,7 @@ class BS {
       'intro_title_1',
       name: 'intro_title_1',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -66,7 +66,7 @@ class BS {
       'intro_des_1',
       name: 'intro_des_1',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -76,7 +76,7 @@ class BS {
       'intro_title_2',
       name: 'intro_title_2',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -86,7 +86,7 @@ class BS {
       'intro_des_2',
       name: 'intro_des_2',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -96,7 +96,7 @@ class BS {
       'intro_title_3',
       name: 'intro_title_3',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -106,7 +106,7 @@ class BS {
       'intro_des_3',
       name: 'intro_des_3',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -116,7 +116,7 @@ class BS {
       'Next',
       name: 'next',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -126,7 +126,7 @@ class BS {
       'Previous',
       name: 'previous',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -136,7 +136,7 @@ class BS {
       'Start now',
       name: 'start_now',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -146,7 +146,7 @@ class BS {
       'Language',
       name: 'language',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -156,7 +156,7 @@ class BS {
       'This action can contain ads',
       name: 'this_action_can_contain_ads',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -166,7 +166,7 @@ class BS {
       'Rate us',
       name: 'rate_us',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -176,7 +176,7 @@ class BS {
       'Rated',
       name: 'rated',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -186,7 +186,7 @@ class BS {
       'Setting',
       name: 'setting',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -196,7 +196,7 @@ class BS {
       'Schedule call',
       name: 'schedule_call',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -206,7 +206,7 @@ class BS {
       'Privacy policy',
       name: 'privacy_policy',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 
@@ -216,7 +216,7 @@ class BS {
       'Share this app',
       name: 'share_app',
       desc: '',
-      args: [],
+      args: <Object>[],
     );
   }
 }
@@ -246,7 +246,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<BS> {
   bool shouldReload(AppLocalizationDelegate old) => false;
 
   bool _isSupported(Locale locale) {
-    for (var supportedLocale in supportedLocales) {
+    for (Locale supportedLocale in supportedLocales) {
       if (supportedLocale.languageCode == locale.languageCode) {
         return true;
       }

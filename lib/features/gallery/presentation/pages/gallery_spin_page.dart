@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:h01_ios/core/index.dart';
 import '../../../spin/presentation/pages/spin_page.dart';
-import '../../../spin/presentation/pages/create_spin_page.dart';
 
 class GalleryPage extends StatefulWidget {
   const GalleryPage({super.key});
@@ -23,10 +22,8 @@ class _GalleryPageState extends State<GalleryPage> {
     if (savedWheels != null) {
       return json.decode(savedWheels);
     }
-    return [];
+    return <dynamic>[];
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +36,12 @@ class _GalleryPageState extends State<GalleryPage> {
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
-            children: [
+            children: <Widget>[
               SizedBox(
                 height: 0.05.sh,
               ),
               Row(
-                children: [
+                children: <Widget>[
                   IconButton(
                     icon: SvgPicture.asset(
                       'assets/icons/ic_back.svg',
@@ -64,7 +61,7 @@ class _GalleryPageState extends State<GalleryPage> {
               Expanded(
                 child: FutureBuilder<List<dynamic>>(
                   future: _loadSavedWheels(),
-                  builder: (context, snapshot) {
+                  builder: (BuildContext context, AsyncSnapshot<List> snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
                     }
@@ -74,7 +71,7 @@ class _GalleryPageState extends State<GalleryPage> {
                         margin: EdgeInsets.symmetric(
                             horizontal: 0.2.sw, vertical: 0.2.sh),
                         child: Column(
-                          children: [
+                          children: <Widget>[
                             Image.asset(
                               'assets/images/nodata.png',
                             ),
@@ -110,7 +107,7 @@ class _GalleryPageState extends State<GalleryPage> {
                         childAspectRatio: 0.9,
                       ),
                       itemCount: wheels.length,
-                      itemBuilder: (context, index) {
+                      itemBuilder: (BuildContext context, int index) {
                         Map<String, dynamic> wheel = wheels[index];
                         String base64Image = wheel['image'];
                         Uint8List imageBytes = base64Decode(base64Image);
@@ -142,7 +139,7 @@ class _GalleryPageState extends State<GalleryPage> {
                             }
                           },
                           child: Stack(
-                            children: [
+                            children: <Widget>[
                               // ClipRRect(
                               //   child: Image.asset(
                               //     wheel['imageBackground'],
@@ -150,7 +147,7 @@ class _GalleryPageState extends State<GalleryPage> {
                               //   ),
                               // ),
                               Stack(
-                                children: [
+                                children: <Widget>[
                                   Container(
                                     margin: EdgeInsets.only(top: 45.h),
                                     decoration: BoxDecoration(
@@ -177,7 +174,7 @@ class _GalleryPageState extends State<GalleryPage> {
                                   margin: EdgeInsets.only(bottom: 10.h),
                                   alignment: Alignment.bottomCenter,
                                   child: Text(
-                                    wheel['title'] ?? "",
+                                    wheel['title'] ?? '',
                                     style: CustomTextStyles.textBlack16,
                                   ))
                             ],

@@ -4,7 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:h01_ios/core/index.dart';
-import '../../../../di/dependency_injection.dart';
+import 'package:ds_ads/ds_ads.dart';
+import 'package:h01_ios/core/ads/ad_constants.dart';
+import 'package:h01_ios/di/dependency_injection.dart';
 import '../../../settings/presentation/pages/language/language_page.dart';
 
 class SplashPage extends StatefulWidget {
@@ -22,25 +24,16 @@ class SplashPage extends StatefulWidget {
 class _SplashPageState extends State<SplashPage> {
   final sharedPreferences = getIt<SharedPreferences>();
 
-
   // final _initializationHelper = InitializationHelper();
 
   @override
   void initState() {
     super.initState();
     // EasyAds.instance.appLifecycleReactor?.setOnSplashScreen(true);
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-    //   if (!getIt<SharedPreferenceService>().getFullAds()) {
-    //     await AdsService().checkFullAds();
-    //   }
-    //
-    //   await _initializationHelper.initialize().then((value) {
-    //     Future.delayed(const Duration(seconds: 2), _showInterAds);
-      // });
+    WidgetsBinding.instance.addPostFrameCallback((Duration timeStamp) async {
+      ads.loadInterstitialAd(id: AdIds.interstitialIdSplash);
       _handleNavigate();
-
     });
-
   }
 
   bool isInitializedAds = false;
@@ -61,16 +54,30 @@ class _SplashPageState extends State<SplashPage> {
   // }
 
   Future<void> _handleNavigate() async {
-    // await EasyAds.instance.initAdmob(
-    //   appOpenAdUnitId: MyAdIdName.appOpenResume.getId,
-    // );
-    // isFirst = sharedPreferences.getBool(SharedPrefConsts.firstOpenApp) ?? true;
-    // EasyAds.instance.appLifecycleReactor?.setOnSplashScreen(false);
-    // if (isFirst) {
-      Get.off(() => const LanguagePage(fromSplash: true,));
-    // } else {
-    //   Get.off(() => const IntroPage());
-    // }
+    // Give it a bit of time to load the ad if it's not ready yet
+    final splashId = AdIds.interstitialIdSplash;
+    if (ads.isInterstitialAdAllowed(id: splashId) &&
+        !ads.isInterstitialAdReady(id: splashId)) {
+      int retryCount = 0;
+      const int maxRetries = 50; // 5 seconds (50 * 100ms)
+      while (
+          !ads.isInterstitialAdReady(id: splashId) && retryCount < maxRetries) {
+        await Future.delayed(const Duration(milliseconds: 100));
+        retryCount++;
+      }
+    }
+
+    // Show interstitial ad if ready, then navigate
+    ads.showInterstitialAd(
+      id: AdIds.interstitialIdSplash,
+      onAdClosed: () {
+        _goToNextPage();
+      },
+    );
+  }
+
+  void _goToNextPage() {
+    Get.off(() => const LanguagePage(fromSplash: true));
   }
 
   bool get isAndroid => GetPlatform.isAndroid;
@@ -105,7 +112,7 @@ class _SplashPageState extends State<SplashPage> {
                 if (isInitializedAds)
                   Text(
                     "Loading",
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                       color: AppColors.appTextColorGrey,
@@ -119,4 +126,3 @@ class _SplashPageState extends State<SplashPage> {
     );
   }
 }
-

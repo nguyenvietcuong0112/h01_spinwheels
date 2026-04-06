@@ -32,6 +32,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        multiDexEnabled true
         def formattedDate = new Date().format('MM.dd.yyyy')
         archivesBaseName = "H01_SpinWheel_v${versionName}_(${versionCode})_${formattedDate}"
     }
@@ -47,4 +48,12 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:34.10.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.android.gms:play-services-ads:25.0.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
 }

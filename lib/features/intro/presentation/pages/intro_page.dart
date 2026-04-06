@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:preload_page_view/preload_page_view.dart';
-import '../../../../di/dependency_injection.dart';
+import 'package:ds_ads/ds_ads.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../../core/ads/ad_constants.dart';
+import '../../../../core/index.dart';
+import '../../../../di/dependency_injection.dart';
 import 'widgets/intro_content.dart';
 
 class IntroPage extends StatefulWidget {
@@ -22,93 +24,53 @@ class IntroPage extends StatefulWidget {
 class _IntroPageState extends State<IntroPage> {
   final preloadController = PreloadPageController();
   int currentPage = 0;
-  // String get _nativeIntroFactory => !_isFullAds
-  //     ? MyAdIdName.nativeIntro1
-  //     : MyAdIdName.nativeLanguageNonOrganic;
 
   late final List<Widget> pages;
   bool isShowNextButton = false;
-
-  late Widget nextButton;
-  String backButtonText = "";
 
   @override
   void initState() {
     preloadController.addListener(() {
       if (preloadController.page?.round() != currentPage) {
-        currentPage = preloadController.page!.round();
+        setState(() {
+          currentPage = preloadController.page!.round();
+        });
       }
-      changeTextListener();
     });
     super.initState();
   }
 
-
   @override
   void didChangeDependencies() {
-    nextButton = SvgPicture.asset(
-      'assets/icons/ic_nextIntro.svg',
-      height: 32,
-      width: 32,
-    );
-    backButtonText = "Previous";
     pages = [
       IntroContent(
-        title: 'Spin the wheel to choose options with joy',
+        title: '',
         imageUrl: 'assets/images/intro_1.png',
-        // adId: MyAdIdName.nativeIntro1.getId,
-        // factory: _nativeIntroFactory,
+        index: 0,
       ),
       IntroContent(
-        title: 'Create your own spin wheel rapidly',
+        title: '',
         imageUrl: 'assets/images/intro_2.png',
-        // factory: MyAdIdName.nativeIntro2,
-        // adId: _isFullAds ? MyAdIdName.nativeIntro2.getId : '',
+        index: 1,
       ),
       IntroContent(
-        title: 'Enjoy funny moments with friends while deciding',
+        title: '',
         imageUrl: 'assets/images/intro_3.png',
-        // factory: MyAdIdName.nativeIntro3,
-        // adId: _isFullAds ? MyAdIdName.nativeIntro3.getId : '',
+        index: 2,
       ),
       IntroContent(
-        title: 'Diverse and lively collection of wheels to select',
+        title: '',
         imageUrl: 'assets/images/intro_4.png',
-        // adId: MyAdIdName.nativeIntro4.getId,
-        // factory: _nativeIntroFactory,
+        index: 3,
       ),
     ];
-
-    preloadController.addListener(() {
-      changeTextListener();
-    });
     super.didChangeDependencies();
   }
 
-  Future<void> _handleNavigate() async {
-    Get.to(() => const HomePage());
-  }
-
-
-  // void _showInterAds() {
-  //   EasyAds.instance.showInterstitialAd(
-  //     context,
-  //     adId: MyAdIdName.interIntro.getId,
-  //     onShowed: () {
-  //       Get.back();
-  //       _handleNavigate();
-  //     },
-  //     onFailed: () {
-  //       Get.back();
-  //       _handleNavigate();
-  //     },
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
+    return PopScope(
+      canPop: false,
       child: Scaffold(
         backgroundColor: Colors.white,
         body: Stack(
@@ -119,134 +81,122 @@ class _IntroPageState extends State<IntroPage> {
               controller: preloadController,
               children: pages,
             ),
-            Padding(
-              padding: EdgeInsets.only(bottom: 240.h),
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: IntrinsicHeight(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Row(
-                        children: [
-                          const SizedBox(width: 24),
-                          currentPage == 0
-                              ? Container(
-                                  width: 32,
+            Positioned(
+              bottom: 20.h,
+              left: 0,
+              right: 0,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Previous Button
+                        currentPage == 0
+                            ? const SizedBox(width: 80)
+                            : InkWell(
+                                onTap: () {
+                                  preloadController.previousPage(
+                                    duration: const Duration(milliseconds: 300),
+                                    curve: Curves.easeInOut,
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Text(
+                                    "Previous",
+                                    style: CustomTextStyles.textGrey16,
+                                  ),
+                                ),
+                              ),
+
+                        // Indicators
+                        Row(
+                          children: List.generate(4, (index) {
+                            return AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              height: 8,
+                              width: currentPage == index ? 24 : 8,
+                              decoration: BoxDecoration(
+                                color: currentPage == index
+                                    ? AppColors.lightPrimaryColor
+                                    : Colors.grey.withOpacity(0.3),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            );
+                          }),
+                        ),
+
+                        // Next / Start Button
+                        Obx(
+                          () => ads.isInterstitialAdLoading.value
+                              ? const SizedBox(
+                                  width: 80,
+                                  height: 40,
+                                  child: Center(
+                                    child: SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    ),
+                                  ),
                                 )
-                              : Opacity(
-                                  opacity: currentPage == 0 ? 0.5 : 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      preloadController.previousPage(
+                              : InkWell(
+                                  onTap: () {
+                                    if (currentPage == 3) {
+                                      Get.offAll(() => const HomePage());
+                                    } else {
+                                      preloadController.nextPage(
                                         duration:
                                             const Duration(milliseconds: 300),
-                                        curve: Curves.linear,
+                                        curve: Curves.easeInOut,
                                       );
-                                    },
-                                    child: SvgPicture.asset(
-                                      'assets/icons/ic_previous.svg',
-                                      height: 32,
-                                      width: 32,
+                                    }
+                                  },
+                                  child: Container(
+                                    width: 80,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.lightPrimaryColor,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        currentPage == 3 ? "Start" : "Next",
+                                        style: CustomTextStyles.textWhite16,
+                                      ),
                                     ),
                                   ),
                                 ),
-                          const Spacer(),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              SvgPicture.asset(
-                                currentPage == 0
-                                    ? 'assets/icons/ic_indicator_true.svg'
-                                    : 'assets/icons/ic_indicator.svg',
-                                height: 10,
-                                width: 10,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              SvgPicture.asset(
-                                currentPage == 1
-                                    ? 'assets/icons/ic_indicator_true.svg'
-                                    : 'assets/icons/ic_indicator.svg',
-                                height: 10,
-                                width: 10,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              SvgPicture.asset(
-                                currentPage == 2
-                                    ? 'assets/icons/ic_indicator_true.svg'
-                                    : 'assets/icons/ic_indicator.svg',
-                                height: 10,
-                                width: 10,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              SvgPicture.asset(
-                                currentPage == 3
-                                    ? 'assets/icons/ic_indicator_true.svg'
-                                    : 'assets/icons/ic_indicator.svg',
-                                height: 10,
-                                width: 10,
-                              ),
-                            ],
-                          ),
-                          const Spacer(),
-                          GestureDetector(
-                            onTap: () async {
-                              if (currentPage == 3) {
-                                // if(_isFullAds) {
-                                // _showInterAds(); }
-                                // else {
-                                Get.to(() => const HomePage());
-
-                                // _handleNavigate();
-                                // }
-                              } else {
-                                preloadController.nextPage(
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.linear,
-                                );
-                              }
-                            },
-                            child: Row(
-                              children: [nextButton],
-                            ),
-                          ),
-                          const SizedBox(width: 24),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  if (currentPage == 0 || currentPage == 2) ...[
+                    const SizedBox(height: 10),
+                    NativeAdView(
+                      id: currentPage == 0
+                          ? AdIds.nativeIdIntro1
+                          : AdIds.nativeIdIntro3,
+                      factoryId: 'listTile',
+                    ),
+                  ] else
+                    SizedBox(
+                        height: 100
+                            .h), // Placeholder to keep button position stable
+                ],
               ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  void changeTextListener() {
-    if (currentPage != 3) {
-      setState(() {
-        nextButton = SvgPicture.asset(
-          'assets/icons/ic_nextIntro.svg',
-          height: 32,
-          width: 32,
-        );
-      });
-    } else {
-      setState(() {
-        nextButton = SvgPicture.asset(
-          'assets/icons/ic_nextIntro.svg',
-          height: 32,
-          width: 69,
-        );
-      });
-    }
   }
 }

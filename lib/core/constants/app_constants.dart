@@ -16,3 +16,9 @@ class AppConstants {
   static const String appName = 'Spin Wheel of Decisions';
 }
 
+class Environment {
+  static const String dev = 'dev';
+  static const String prod = 'prod';
+}
+
+const String env = Environment.prod;

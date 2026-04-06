@@ -8,6 +8,8 @@ import 'package:h01_ios/core/index.dart';
 import 'package:h01_ios/core/services/setting_service.dart';
 import 'package:h01_ios/di/dependency_injection.dart';
 import 'package:h01_ios/generated/l10n.dart';
+import 'package:ds_ads/ds_ads.dart';
+import 'package:h01_ios/core/ads/ad_constants.dart';
 
 import '../../../../intro/presentation/pages/intro_page.dart';
 
@@ -66,7 +68,8 @@ class _LanguageState extends State<LanguagePage> {
           Obx(
             () => Padding(
               padding: EdgeInsets.only(right: 10.h),
-              child: _loadingLanguageSelect.value
+              child: (_loadingLanguageSelect.value ||
+                      ads.isInterstitialAdLoading.value)
                   ? SizedBox(
                       height: 25,
                       width: 25,
@@ -113,7 +116,7 @@ class _LanguageState extends State<LanguagePage> {
                   return ListView(
                     padding: EdgeInsets.symmetric(vertical: 10.h),
                     children: [
-                      ...BS.delegate.supportedLocales.map((e) {
+                      ...BS.delegate.supportedLocales.map((Locale e) {
                         return AppListTile(
                           onTap: () {
                             _selectedLocale = e;
@@ -145,25 +148,14 @@ class _LanguageState extends State<LanguagePage> {
                   );
                 }),
               ),
-              // if (widget.fromSplash)
-              //   Obx(() {
-              //     return EasyNativeAd(
-              //       factoryId: nativeFactory,
-              //       adId: _isSelected.value
-              //           ? MyAdIdName.nativeLanguageSelect.getId
-              //           : MyAdIdName.nativeLanguage.getId,
-              //       height: AdDimen.languageNativeAdHeight,
-              //       key: UniqueKey(),
-              //     );
-              //   })
-              // else
-              //   Align(
-              //     alignment: Alignment.bottomCenter,
-              //     child: EasyBannerAd(
-              //       adId: MyAdIdName.bannerCollapse.getId,
-              //       isCollapsible: true,
-              //     ),
-              //   ),
+              if (widget.fromSplash)
+                Obx(() {
+                  return NativeAdView(
+                    factoryId: _isSelected.value ? 'listTile' : 'listTile',
+                    id: AdIds.nativeIdLanguage,
+                    height: 280.h,
+                  );
+                }),
             ],
           ),
         ],

@@ -18,19 +18,22 @@ class SettingsPage extends StatefulWidget {
 class SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
+    return PopScope(
+      canPop: false,
       child: Scaffold(
         backgroundColor: AppColors.colorwhite,
         appBar: AppBar(
           automaticallyImplyLeading: false,
           backgroundColor: AppColors.colorwhite,
           title: Text(
-            "Setting",
+            'Setting',
             style: CustomTextStyles.textBlack20,
           ),
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back,color: AppColors.colorIcons,),
+            icon: const Icon(
+              Icons.arrow_back,
+              color: AppColors.colorIcons,
+            ),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),
@@ -50,7 +53,7 @@ class SettingsPageState extends State<SettingsPage> {
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 const SizedBox(height: 10),
                 GestureDetector(
                   onTap: () {
@@ -58,7 +61,7 @@ class SettingsPageState extends State<SettingsPage> {
                           fromSplash: false,
                         ));
                   },
-                  child: _item('assets/icons/ic_language.svg', "Language"),
+                  child: _item('assets/icons/ic_language.svg', 'Language'),
                 ),
                 const SizedBox(height: 20),
                 const Divider(
@@ -70,7 +73,7 @@ class SettingsPageState extends State<SettingsPage> {
                   onTap: () {
                     _shareApp();
                   },
-                  child: _item('assets/icons/ic_share.svg', "Share app"),
+                  child: _item('assets/icons/ic_share.svg', 'Share app'),
                 ),
                 const SizedBox(height: 20),
                 const Divider(
@@ -82,7 +85,7 @@ class SettingsPageState extends State<SettingsPage> {
                   onTap: () {
                     openPrivacy();
                   },
-                  child: _item('assets/icons/ic_policy.svg', "Policy"),
+                  child: _item('assets/icons/ic_policy.svg', 'Policy'),
                 )
               ],
             ),
@@ -97,7 +100,7 @@ class SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
           color: AppColors.colorwhite, borderRadius: BorderRadius.circular(8)),
       child: Row(
-        children: [
+        children: <Widget>[
           // SvgPicture.asset('assets/icons/ic_clock.svg'),
           SvgPicture.asset(
             sourceImage,
@@ -106,7 +109,9 @@ class SettingsPageState extends State<SettingsPage> {
           SizedBox(
             width: 10.w,
           ),
-          Text(name, style: CustomTextStyles.textBlack20.copyWith(fontWeight: FontWeight.w100)),
+          Text(name,
+              style: CustomTextStyles.textBlack20
+                  .copyWith(fontWeight: FontWeight.w100)),
           const Spacer(),
           const Icon(
             Icons.arrow_forward_ios,
@@ -119,7 +124,7 @@ class SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> _shareApp() async {
-    final packageInfo = await PackageInfo.fromPlatform();
+    final PackageInfo packageInfo = await PackageInfo.fromPlatform();
     String url = '';
     if (GetPlatform.isIOS) {
       url = 'https://apps.apple.com/app/id${AppConstants.appIdIOS}';
@@ -131,6 +136,6 @@ class SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> openPrivacy() async {
-    await launchUrl(Uri.parse(AppConstants.privacyUrl)).then((value) {});
+    await launchUrl(Uri.parse(AppConstants.privacyUrl)).then((bool value) {});
   }
 }

@@ -8,6 +8,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:h01_ios/core/index.dart';
+import 'package:h01_ios/core/ads/ad_constants.dart';
+import 'package:h01_ios/di/dependency_injection.dart';
 import 'create_spin_page_details.dart';
 
 class SpinWheel extends StatefulWidget {
@@ -55,13 +57,17 @@ class _SpinWheelState extends State<SpinWheel> {
   void initState() {
     super.initState();
     selected = StreamController<int>.broadcast();
-    selected.stream.listen((value) {
+    selected.stream.listen((int value) {
       setState(() {
         selectedValue = value;
       });
     });
 
     _audioPlayer = AudioPlayer();
+
+    // Pre-load ads
+    ads.loadInterstitialAd(id: AdIds.interstitialIdSpin);
+    ads.loadInterstitialAd(id: AdIds.interstitialIdSave);
   }
 
   @override
@@ -114,10 +120,10 @@ class _SpinWheelState extends State<SpinWheel> {
         child: Padding(
           padding: const EdgeInsets.all(12.0),
           child: Column(
-            children: [
+            children: <Widget>[
               SizedBox(height: 0.05.sh),
               Row(
-                children: [
+                children: <Widget>[
                   IconButton(
                     icon: SvgPicture.asset(
                       'assets/icons/ic_back.svg',
@@ -134,37 +140,44 @@ class _SpinWheelState extends State<SpinWheel> {
                   const Spacer(),
                   widget.isFromGallery == true
                       ? Row(
-                    children: [
-                      InkWell(
-                          onTap: () async {
-                            await _deleteWheel(widget.indexToEdit!);
-                            Navigator.pop(context,true);                      },
-                          child: SvgPicture.asset(
-                            'assets/icons/ic_delete.svg',
-                          )),
-                      SizedBox(
-                        width: 10.w,
-                      ),
-                      InkWell(
-                          onTap: () async {
-                            final result =
-                            await Get.to(() => CreatePinDetailScreen(
-                              colors: widget.wheelColors,
-                              isFromGallery: true,
-                              indexToEdit: widget.indexToEdit,
-                              icon: widget.icon,
-                              imageSpin: widget.imageSpin,
-                              imageBackground: widget.imageBackground,
-                            ));
-                            if (result == true) {
-                              setState(() {});
-                            }
-                          },
-                          child: SvgPicture.asset(
-                            'assets/icons/ic_edit.svg',
-                          )),
-                    ],
-                  )
+                          children: <Widget>[
+                            InkWell(
+                                onTap: () async {
+                                  await _deleteWheel(widget.indexToEdit!);
+                                  Navigator.pop(context, true);
+                                },
+                                child: SvgPicture.asset(
+                                  'assets/icons/ic_delete.svg',
+                                )),
+                            SizedBox(
+                              width: 10.w,
+                            ),
+                            InkWell(
+                                onTap: () async {
+                                  ads.showInterstitialAd(
+                                    id: AdIds.interstitialIdSave,
+                                    onAdClosed: () async {
+                                      final result = await Get.to(
+                                          () => CreatePinDetailScreen(
+                                                colors: widget.wheelColors,
+                                                isFromGallery: true,
+                                                indexToEdit: widget.indexToEdit,
+                                                icon: widget.icon,
+                                                imageSpin: widget.imageSpin,
+                                                imageBackground:
+                                                    widget.imageBackground,
+                                              ));
+                                      if (result == true) {
+                                        setState(() {});
+                                      }
+                                    },
+                                  );
+                                },
+                                child: SvgPicture.asset(
+                                  'assets/icons/ic_edit.svg',
+                                )),
+                          ],
+                        )
                       : Container()
                 ],
               ),
@@ -175,7 +188,7 @@ class _SpinWheelState extends State<SpinWheel> {
               const SizedBox(height: 40),
               Stack(
                 alignment: Alignment.center,
-                children: [
+                children: <Widget>[
                   SizedBox(
                     height: 0.4.sh,
                     child: Container(
@@ -196,8 +209,8 @@ class _SpinWheelState extends State<SpinWheel> {
                           _showWinnerDialog(widget.items[selectedValue],
                               widget.wheelColors[selectedValue]);
                         },
-                        items: [
-                          for (var i = 0; i < widget.items.length; i++)
+                        items: <FortuneItem>[
+                          for (int i = 0; i < widget.items.length; i++)
                             FortuneItem(
                               style: FortuneItemStyle(
                                 color: widget.wheelColors[i],
@@ -235,13 +248,19 @@ class _SpinWheelState extends State<SpinWheel> {
                       child: InkWell(
                         customBorder: const CircleBorder(),
                         onTap: () {
-                          if (widget.sound == true) {
-                            _playSpinSound();
-                          }
-                          setState(() {
-                            selected
-                                .add(Fortune.randomInt(0, widget.items.length));
-                          });
+                          ads.showInterstitialAd(
+                            id: AdIds.interstitialIdSpin,
+                            interval: const Duration(seconds: 45),
+                            onAdClosed: () {
+                              if (widget.sound == true) {
+                                _playSpinSound();
+                              }
+                              setState(() {
+                                selected.add(
+                                    Fortune.randomInt(0, widget.items.length));
+                              });
+                            },
+                          );
                         },
                         child: Image.asset(
                           widget.icon,
@@ -276,7 +295,7 @@ class _SpinWheelState extends State<SpinWheel> {
             padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
+              children: <Widget>[
                 Text(
                   'We have a winner!',
                   style: CustomTextStyles.textBlack20,
@@ -287,16 +306,13 @@ class _SpinWheelState extends State<SpinWheel> {
                 ),
                 const SizedBox(height: 20),
                 Center(
-                  child: Text(
-                    winner,
-                    style: CustomTextStyles.textBlack32
-                  ),
+                  child: Text(winner, style: CustomTextStyles.textBlack32),
                 ),
                 const SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
+                  children: <Widget>[
                     InkWell(
                       onTap: () {
                         if (widget.autoHide == true) {
@@ -316,17 +332,19 @@ class _SpinWheelState extends State<SpinWheel> {
                       },
                       child: Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(32),
-                          gradient: const LinearGradient(colors: [Color(0XFFF26734),Color(0XFFF1A64C)])
-                        ),
-                        padding: EdgeInsets.symmetric(horizontal: 50.w,vertical: 10.h),
-                        child:  Text(
-                          'OK',
-                          style: CustomTextStyles.textWhite16
-                        ),
+                            borderRadius: BorderRadius.circular(32),
+                            gradient: const LinearGradient(colors: <Color>[
+                              Color(0XFFF26734),
+                              Color(0XFFF1A64C)
+                            ])),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 50.w, vertical: 10.h),
+                        child: Text('OK', style: CustomTextStyles.textWhite16),
                       ),
                     ),
-                    SizedBox(width: 10.w,),
+                    SizedBox(
+                      width: 10.w,
+                    ),
                     if (!widget.autoHide)
                       InkWell(
                         onTap: () {
@@ -345,18 +363,15 @@ class _SpinWheelState extends State<SpinWheel> {
                         },
                         child: Container(
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(32),
+                            borderRadius: BorderRadius.circular(32),
                             color: Colors.white,
                             border: Border.all(
-                                width: 1,
-                              color: const Color(0XFFF26734)
-                            ),
+                                width: 1, color: const Color(0XFFF26734)),
                           ),
-                          padding: EdgeInsets.symmetric(horizontal: 25.w,vertical: 10.h),
-                          child:  Text(
-                            'Remove',
-                            style: CustomTextStyles.textBlack16
-                          ),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 25.w, vertical: 10.h),
+                          child: Text('Remove',
+                              style: CustomTextStyles.textBlack16),
                         ),
                       ),
                   ],

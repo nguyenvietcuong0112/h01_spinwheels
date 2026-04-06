@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../data/models/spin_theme_model.dart';
-
 
 class PickColor extends StatefulWidget {
   final SliceData? sliceData;
@@ -28,7 +25,7 @@ class _PickColorState extends State<PickColor> {
     super.initState();
   }
 
-  final List<Color> _colorOptions = const [
+  final List<Color> _colorOptions = const <Color>[
     Color(0XFF594EFF),
     Color(0XFFF04F53),
     Color(0XFFCCCAFF),
@@ -83,7 +80,7 @@ class _PickColorState extends State<PickColor> {
             'Pick Colour',
             style: CustomTextStyles.textBlack20Bold,
           ),
-          actions: [
+          actions: <Widget>[
             TextButton(
               child: const Icon(
                 Icons.check,
@@ -99,7 +96,7 @@ class _PickColorState extends State<PickColor> {
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: SingleChildScrollView(
             child: Column(
-              children: [
+              children: <Widget>[
                 Container(
                   height: 150,
                   width: 150,
@@ -119,23 +116,27 @@ class _PickColorState extends State<PickColor> {
                         color: const Color(0XFFEEEBFC),
                         width: 1,
                       ),
-                  borderRadius: BorderRadius.circular(24)),
-                  padding: EdgeInsets.symmetric(vertical: 10.h,horizontal: 5.w),
+                      borderRadius: BorderRadius.circular(24)),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 10.h, horizontal: 5.w),
                   child: Column(
-                    children: [
+                    children: <Widget>[
                       Row(
-                        children: [
-                          SizedBox(width: 10.w,),
-                          Text('Colour',
-                              style: CustomTextStyles.textBlack20),
+                        children: <Widget>[
+                          SizedBox(
+                            width: 10.w,
+                          ),
+                          Text('Colour', style: CustomTextStyles.textBlack20),
                         ],
                       ),
-                      SizedBox(height: 10.h,),
+                      SizedBox(
+                        height: 10.h,
+                      ),
                       Center(
                         child: Wrap(
                           spacing: 10.0,
                           runSpacing: 10.0,
-                          children: _colorOptions.map((color) {
+                          children: _colorOptions.map((Color color) {
                             return GestureDetector(
                               onTap: () {
                                 setState(() {

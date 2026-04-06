@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:h01_ios/core/index.dart';
+import 'package:h01_ios/core/ads/ad_constants.dart';
+import 'package:h01_ios/di/dependency_injection.dart';
 import '../../data/models/spin_theme_model.dart';
 import '../widgets/pick_color.dart';
 import '../widgets/wheel_painter.dart';
@@ -59,24 +61,29 @@ class CreatePinDetailScreen extends StatelessWidget {
               color: Color(0XFFF24E46),
             ),
             onPressed: () async {
-              AppCommon.showLoading();
-              final success = await controller.saveWheelData(
-                isFromGallery: isFromGallery,
-                indexToEdit: indexToEdit,
-                icon: icon,
-                imageSpin: imageSpin,
-                imageBackground: imageBackground,
+              ads.showInterstitialAd(
+                id: AdIds.interstitialIdSave,
+                onAdClosed: () async {
+                  AppCommon.showLoading();
+                  final success = await controller.saveWheelData(
+                    isFromGallery: isFromGallery,
+                    indexToEdit: indexToEdit,
+                    icon: icon,
+                    imageSpin: imageSpin,
+                    imageBackground: imageBackground,
+                  );
+                  AppCommon.dismissLoading();
+                  if (success) {
+                    AppCommon.showSuccess();
+                    if (isFromGallery) {
+                      Get.back(result: true);
+                      Get.back(result: true);
+                    } else {
+                      Get.back();
+                    }
+                  }
+                },
               );
-              AppCommon.dismissLoading();
-              if (success) {
-                AppCommon.showSuccess();
-                if (isFromGallery) {
-                  Get.back(result: true);
-                  Get.back(result: true);
-                } else {
-                  Get.back();
-                }
-              }
             },
           ),
         ],
@@ -199,10 +206,12 @@ class CreatePinDetailScreen extends StatelessWidget {
                     SizedBox(height: 10.h),
                     Container(
                       decoration: BoxDecoration(
-                        border: Border.all(width: 1, color: const Color(0XFFEEEBFC)),
+                        border: Border.all(
+                            width: 1, color: const Color(0XFFEEEBFC)),
                         borderRadius: BorderRadius.circular(24),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+                      padding: EdgeInsets.symmetric(
+                          vertical: 10.h, horizontal: 10.w),
                       child: Column(
                         children: [
                           Row(
@@ -310,7 +319,8 @@ class CreatePinDetailScreen extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.remove_circle_outline_outlined, color: Colors.red),
+                    icon: const Icon(Icons.remove_circle_outline_outlined,
+                        color: Colors.red),
                     onPressed: () => controller.removeData(index),
                   ),
                 ],
@@ -342,7 +352,8 @@ class CreatePinDetailScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(label, style: CustomTextStyles.textBlack16),
-              Text('${value.toStringAsFixed(0)}$suffix', style: CustomTextStyles.textBlack16),
+              Text('${value.toStringAsFixed(0)}$suffix',
+                  style: CustomTextStyles.textBlack16),
             ],
           ),
           SliderTheme(

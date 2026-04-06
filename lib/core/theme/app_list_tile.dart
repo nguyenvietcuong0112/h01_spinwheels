@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
-
 
 class AppListTile extends StatelessWidget {
   final VoidCallback? onTap;
@@ -28,13 +26,13 @@ class AppListTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap?.call,
       child: Container(
-        decoration:  BoxDecoration(
+        decoration: BoxDecoration(
           color: Color(int.parse(color!)),
         ),
         child: Padding(
           padding: padding,
           child: Row(
-            children: [
+            children: <Widget>[
               leading,
               SizedBox(width: 10.w),
               Text(

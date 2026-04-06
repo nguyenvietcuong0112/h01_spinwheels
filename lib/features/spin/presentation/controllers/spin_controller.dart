@@ -8,14 +8,15 @@ import '../../data/models/spin_theme_model.dart';
 class SpinController extends GetxController {
   final ScreenshotController screenshotController = ScreenshotController();
   final TextEditingController titleController = TextEditingController();
-  
+
   final RxList<SliceData> slices = <SliceData>[].obs;
-  final RxList<TextEditingController> textControllers = <TextEditingController>[].obs;
-  
+  final RxList<TextEditingController> textControllers =
+      <TextEditingController>[].obs;
+
   final RxDouble textSize = 14.0.obs;
   final RxInt sliceRepeat = 1.obs;
   final RxDouble spinTime = 1.0.obs;
-  
+
   final RxBool sound = false.obs;
   final RxBool tapToStop = false.obs;
   final RxBool autoHideSlice = false.obs;
@@ -33,7 +34,8 @@ class SpinController extends GetxController {
   }
 
   void _updateTextControllers() {
-    textControllers.value = slices.map((slice) => TextEditingController(text: slice.text)).toList();
+    textControllers.value =
+        slices.map((slice) => TextEditingController(text: slice.text)).toList();
   }
 
   Future<void> loadWheelDataToEdit(int index) async {
@@ -91,7 +93,8 @@ class SpinController extends GetxController {
       };
 
       final String? savedWheels = prefs.getString('savedWheels');
-      final List<dynamic> wheelsList = savedWheels != null ? json.decode(savedWheels) : [];
+      final List<dynamic> wheelsList =
+          savedWheels != null ? json.decode(savedWheels) : [];
 
       if (isFromGallery && indexToEdit != null) {
         wheelsList[indexToEdit] = wheelData;

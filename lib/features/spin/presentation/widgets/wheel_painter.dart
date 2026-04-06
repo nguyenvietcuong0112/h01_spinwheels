@@ -22,13 +22,13 @@ class WheelPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2;
-    final paint = Paint()..style = PaintingStyle.fill;
+    final Offset center = Offset(size.width / 2, size.height / 2);
+    final double radius = size.width / 2;
+    final Paint paint = Paint()..style = PaintingStyle.fill;
 
-    for (var i = 0; i < slices.length; i++) {
-      final startAngle = i * 2 * math.pi / slices.length;
-      final sweepAngle = 2 * math.pi / slices.length;
+    for (int i = 0; i < slices.length; i++) {
+      final double startAngle = i * 2 * math.pi / slices.length;
+      final double sweepAngle = 2 * math.pi / slices.length;
       paint.color = slices[i].color;
 
       canvas.drawArc(
@@ -38,7 +38,7 @@ class WheelPainter extends CustomPainter {
         true,
         paint,
       );
-      final textPainter = TextPainter(
+      final TextPainter textPainter = TextPainter(
         text: TextSpan(
           text: slices[i].text.isEmpty ? slices[i].label : slices[i].text,
           style: CustomTextStyles.textWhite16.copyWith(fontSize: textSize),
@@ -47,10 +47,13 @@ class WheelPainter extends CustomPainter {
       );
       textPainter.layout();
 
-      final textAngle = startAngle + sweepAngle / 2 - math.pi / 2; // Adjust for top start
-      final textRadius = radius * 0.6;
-      final textX = center.dx + textRadius * math.cos(textAngle) - textPainter.width / 2;
-      final textY = center.dy + textRadius * math.sin(textAngle) - textPainter.height / 2;
+      final double textAngle =
+          startAngle + sweepAngle / 2 - math.pi / 2; // Adjust for top start
+      final double textRadius = radius * 0.6;
+      final double textX =
+          center.dx + textRadius * math.cos(textAngle) - textPainter.width / 2;
+      final double textY =
+          center.dy + textRadius * math.sin(textAngle) - textPainter.height / 2;
 
       canvas.save();
       canvas.translate(textX, textY);
@@ -64,6 +67,10 @@ class WheelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant WheelPainter oldDelegate) {
-    return oldDelegate.slices != slices || oldDelegate.textSize != textSize || oldDelegate.sliceRepeat != sliceRepeat || oldDelegate.textField != textField || oldDelegate.removeItem != removeItem;
+    return oldDelegate.slices != slices ||
+        oldDelegate.textSize != textSize ||
+        oldDelegate.sliceRepeat != sliceRepeat ||
+        oldDelegate.textField != textField ||
+        oldDelegate.removeItem != removeItem;
   }
 }

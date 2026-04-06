@@ -13,8 +13,8 @@ class SettingService extends GetxService {
     prefs = await SharedPreferences.getInstance();
 
     final String languageCode = prefs.getString('languageCode') ?? 'en';
-    final locale = BS.delegate.supportedLocales.firstWhere(
-      (element) => element.languageCode == languageCode,
+    final Locale locale = BS.delegate.supportedLocales.firstWhere(
+      (Locale element) => element.languageCode == languageCode,
       orElse: () => const Locale.fromSubtags(languageCode: 'en'),
     );
     currentLocate.value = locale;
@@ -24,8 +24,8 @@ class SettingService extends GetxService {
   }
 
   Future<void> updateLocale(Locale locale) async {
-    final newLocale = BS.delegate.supportedLocales.firstWhere(
-      (element) => element.languageCode == locale.languageCode,
+    final Locale newLocale = BS.delegate.supportedLocales.firstWhere(
+      (Locale element) => element.languageCode == locale.languageCode,
       orElse: () => const Locale.fromSubtags(languageCode: 'en'),
     );
     await prefs.setString('languageCode', newLocale.languageCode);
