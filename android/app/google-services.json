@@ -7,31 +7,25 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:222530794118:android:ea553a02c59fbeb876d707",
-        "android_client_info": {
-          "package_name": "com.spin.roulette.decisionwheel.spinroulette.decisionroulette"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyB5JEsTNUoQhMZvVYjoSC2UBng5ej3Oi0M"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
         "mobilesdk_app_id": "1:222530794118:android:e9ed532c495a27d176d707",
         "android_client_info": {
           "package_name": "com.spinwheels.fortunewheel.lucky"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "222530794118-evhuqu3dbe2gl9ghsoelsqbt8p28i2l6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.spinwheels.fortunewheel.lucky",
+            "certificate_hash": "f5f5d27acc6bd90efb655269772aa58b08c2886c"
+          }
+        },
+        {
+          "client_id": "222530794118-ahk594hb5e8131hlp8a1afhdi59pe1h5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB5JEsTNUoQhMZvVYjoSC2UBng5ej3Oi0M"
@@ -39,9 +33,22 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "222530794118-ahk594hb5e8131hlp8a1afhdi59pe1h5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "222530794118-l5isdbke33f648mg0navf418j2tit8jl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.spinwheels.fortunewheel.lucky"
+              }
+            }
+          ]
         }
-      }
+      },
+      "admob_app_id": "ca-app-pub-5535645532626180~1879650651"
     }
   ],
   "configuration_version": "1"

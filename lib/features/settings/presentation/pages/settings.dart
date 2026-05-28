@@ -7,6 +7,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:h01_ios/core/index.dart';
 import 'language/language_page.dart';
+import '../../../auth/presentation/manager/auth_controller.dart';
+import '../../../auth/presentation/pages/login_screen.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -86,7 +88,21 @@ class SettingsPageState extends State<SettingsPage> {
                     openPrivacy();
                   },
                   child: _item('assets/icons/ic_policy.svg', 'Policy'),
-                )
+                ),
+                const SizedBox(height: 20),
+                const Divider(
+                  color: Color(0XFFEAECF0),
+                  height: 1,
+                ),
+                const SizedBox(height: 20),
+                GestureDetector(
+                  onTap: () async {
+                    final authController = Get.find<AuthController>();
+                    await authController.signOut();
+                    Get.offAll(() => const LoginScreen());
+                  },
+                  child: _item('assets/icons/ic_share.svg', 'Logout', iconData: Icons.logout),
+                ),
               ],
             ),
           ),
@@ -95,17 +111,18 @@ class SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Widget _item(String sourceImage, String name) {
+  Widget _item(String sourceImage, String name, {IconData? iconData}) {
     return Container(
       decoration: BoxDecoration(
           color: AppColors.colorwhite, borderRadius: BorderRadius.circular(8)),
       child: Row(
         children: <Widget>[
-          // SvgPicture.asset('assets/icons/ic_clock.svg'),
-          SvgPicture.asset(
-            sourceImage,
-            width: 20.h,
-          ),
+          iconData != null
+              ? Icon(iconData, size: 20.h, color: AppColors.lightPrimaryColor)
+              : SvgPicture.asset(
+                  sourceImage,
+                  width: 20.h,
+                ),
           SizedBox(
             width: 10.w,
           ),

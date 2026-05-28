@@ -7,6 +7,8 @@ import '../../../home/presentation/pages/home_page.dart';
 import '../../../../core/ads/ad_constants.dart';
 import '../../../../core/index.dart';
 import '../../../../di/dependency_injection.dart';
+import '../../../auth/presentation/manager/auth_controller.dart';
+import '../../../auth/presentation/pages/login_screen.dart';
 import 'widgets/intro_content.dart';
 
 class IntroPage extends StatefulWidget {
@@ -149,7 +151,12 @@ class _IntroPageState extends State<IntroPage> {
                               : InkWell(
                                   onTap: () {
                                     if (currentPage == 3) {
-                                      Get.offAll(() => const HomePage());
+                                      final authController = Get.find<AuthController>();
+                                      if (authController.currentUser.value != null) {
+                                        Get.offAll(() => const HomePage());
+                                      } else {
+                                        Get.offAll(() => const LoginScreen());
+                                      }
                                     } else {
                                       preloadController.nextPage(
                                         duration:

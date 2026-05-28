@@ -8,6 +8,8 @@ import 'package:ds_ads/ds_ads.dart';
 import 'package:h01_ios/core/ads/ad_constants.dart';
 import 'package:h01_ios/di/dependency_injection.dart';
 import '../../../settings/presentation/pages/language/language_page.dart';
+import '../../../auth/presentation/manager/auth_controller.dart';
+import '../../../home/presentation/pages/home_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({Key? key}) : super(key: key);
@@ -31,6 +33,9 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     // EasyAds.instance.appLifecycleReactor?.setOnSplashScreen(true);
     WidgetsBinding.instance.addPostFrameCallback((Duration timeStamp) async {
+      // Just initialize the controller without silent sign-in at startup
+      Get.put(getIt<AuthController>());
+      
       ads.loadInterstitialAd(id: AdIds.interstitialIdSplash);
       _handleNavigate();
     });
